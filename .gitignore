@@ -1,0 +1,22 @@
+# .NET build and test output
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Tt]est[Rr]esults/
+
+# Visual Studio caches and per-user settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local settings, credentials, and certificates
+.env
+.env.local
+.env.*.local
+appsettings.Local.json
+secrets.json
+*.publishsettings
+*.pfx
+*.p12
