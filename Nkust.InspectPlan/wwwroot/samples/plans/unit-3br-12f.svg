@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+<rect width="1200" height="800" fill="#ffffff"/>
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eceae6" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<rect x="40" y="40" width="160" height="360" fill="#eef5e9" stroke="#3a3a3a" stroke-width="6"/>
+<text x="120.0" y="216.0" text-anchor="middle" font-size="26" fill="#333">前陽台</text>
+<text x="120.0" y="244.0" text-anchor="middle" font-size="16" fill="#888">5.8 m²</text>
+<rect x="200" y="40" width="440" height="360" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="420.0" y="216.0" text-anchor="middle" font-size="26" fill="#333">客廳</text>
+<text x="420.0" y="244.0" text-anchor="middle" font-size="16" fill="#888">15.8 m²</text>
+<rect x="640" y="40" width="240" height="360" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="760.0" y="216.0" text-anchor="middle" font-size="26" fill="#333">餐廳</text>
+<text x="760.0" y="244.0" text-anchor="middle" font-size="16" fill="#888">8.6 m²</text>
+<rect x="880" y="40" width="280" height="360" fill="#e8f1f8" stroke="#3a3a3a" stroke-width="6"/>
+<text x="1020.0" y="216.0" text-anchor="middle" font-size="26" fill="#333">廚房</text>
+<text x="1020.0" y="244.0" text-anchor="middle" font-size="16" fill="#888">10.1 m²</text>
+<rect x="40" y="400" width="360" height="360" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="220.0" y="576.0" text-anchor="middle" font-size="26" fill="#333">主臥</text>
+<text x="220.0" y="604.0" text-anchor="middle" font-size="16" fill="#888">13.0 m²</text>
+<rect x="400" y="400" width="160" height="200" fill="#e8f1f8" stroke="#3a3a3a" stroke-width="6"/>
+<text x="480.0" y="496.0" text-anchor="middle" font-size="26" fill="#333">主臥浴室</text>
+<text x="480.0" y="524.0" text-anchor="middle" font-size="16" fill="#888">3.2 m²</text>
+<rect x="400" y="600" width="160" height="160" fill="#f3f1ee" stroke="#3a3a3a" stroke-width="6"/>
+<text x="480.0" y="676.0" text-anchor="middle" font-size="26" fill="#333">玄關</text>
+<text x="480.0" y="704.0" text-anchor="middle" font-size="16" fill="#888">2.6 m²</text>
+<rect x="560" y="400" width="280" height="360" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="700.0" y="576.0" text-anchor="middle" font-size="26" fill="#333">次臥</text>
+<text x="700.0" y="604.0" text-anchor="middle" font-size="16" fill="#888">10.1 m²</text>
+<rect x="840" y="400" width="160" height="200" fill="#e8f1f8" stroke="#3a3a3a" stroke-width="6"/>
+<text x="920.0" y="496.0" text-anchor="middle" font-size="26" fill="#333">客浴</text>
+<text x="920.0" y="524.0" text-anchor="middle" font-size="16" fill="#888">3.2 m²</text>
+<rect x="840" y="600" width="160" height="160" fill="#eef5e9" stroke="#3a3a3a" stroke-width="6"/>
+<text x="920.0" y="676.0" text-anchor="middle" font-size="26" fill="#333">後陽台</text>
+<text x="920.0" y="704.0" text-anchor="middle" font-size="16" fill="#888">2.6 m²</text>
+<rect x="1000" y="400" width="160" height="360" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="1080.0" y="576.0" text-anchor="middle" font-size="26" fill="#333">小孩房</text>
+<text x="1080.0" y="604.0" text-anchor="middle" font-size="16" fill="#888">5.8 m²</text>
+<text x="1180" y="786" text-anchor="end" font-size="16" fill="#999">A棟 12F 標準層 三房兩廳（示範用平面圖，非實際建案）</text>
+</svg>

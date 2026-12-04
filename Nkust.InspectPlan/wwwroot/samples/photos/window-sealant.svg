@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+<rect width="800" height="600" fill="#cfd8dc"/><rect x="120" y="60" width="560" height="460" fill="#9fb3bd" stroke="#6b7b83" stroke-width="30"/><path d="M105 60 V520" stroke="#f5f5f5" stroke-width="8" stroke-dasharray="40 25"/>
+<rect x="0" y="540" width="800" height="60" fill="#000" opacity="0.55"/>
+<text x="24" y="580" font-size="24" fill="#fff">窗框矽利康不足</text>
+<text x="776" y="580" text-anchor="end" font-size="18" fill="#ddd">示範照片</text>
+</svg>

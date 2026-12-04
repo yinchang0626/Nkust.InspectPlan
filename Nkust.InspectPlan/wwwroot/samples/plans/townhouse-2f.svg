@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1100" viewBox="0 0 800 1100" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+<rect width="800" height="1100" fill="#ffffff"/>
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eceae6" stroke-width="1"/></pattern></defs>
+<rect width="800" height="1100" fill="url(#g)"/>
+<rect x="40" y="40" width="720" height="160" fill="#eef5e9" stroke="#3a3a3a" stroke-width="6"/>
+<text x="400.0" y="116.0" text-anchor="middle" font-size="26" fill="#333">前陽台</text>
+<text x="400.0" y="144.0" text-anchor="middle" font-size="16" fill="#888">11.5 m²</text>
+<rect x="40" y="200" width="480" height="400" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="280.0" y="396.0" text-anchor="middle" font-size="26" fill="#333">主臥</text>
+<text x="280.0" y="424.0" text-anchor="middle" font-size="16" fill="#888">19.2 m²</text>
+<rect x="520" y="200" width="240" height="220" fill="#f3f1ee" stroke="#3a3a3a" stroke-width="6"/>
+<text x="640.0" y="306.0" text-anchor="middle" font-size="26" fill="#333">樓梯間</text>
+<text x="640.0" y="334.0" text-anchor="middle" font-size="16" fill="#888">5.3 m²</text>
+<rect x="520" y="420" width="240" height="180" fill="#e8f1f8" stroke="#3a3a3a" stroke-width="6"/>
+<text x="640.0" y="506.0" text-anchor="middle" font-size="26" fill="#333">主臥浴室</text>
+<text x="640.0" y="534.0" text-anchor="middle" font-size="16" fill="#888">4.3 m²</text>
+<rect x="40" y="600" width="360" height="460" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="220.0" y="826.0" text-anchor="middle" font-size="26" fill="#333">次臥</text>
+<text x="220.0" y="854.0" text-anchor="middle" font-size="16" fill="#888">16.6 m²</text>
+<rect x="400" y="600" width="360" height="260" fill="#fbf8f2" stroke="#3a3a3a" stroke-width="6"/>
+<text x="580.0" y="726.0" text-anchor="middle" font-size="26" fill="#333">書房</text>
+<text x="580.0" y="754.0" text-anchor="middle" font-size="16" fill="#888">9.4 m²</text>
+<rect x="400" y="860" width="360" height="200" fill="#f3f1ee" stroke="#3a3a3a" stroke-width="6"/>
+<text x="580.0" y="956.0" text-anchor="middle" font-size="26" fill="#333">儲藏室</text>
+<text x="580.0" y="984.0" text-anchor="middle" font-size="16" fill="#888">7.2 m²</text>
+<text x="780" y="1086" text-anchor="end" font-size="16" fill="#999">透天 2F（示範用平面圖，非實際建案）</text>
+</svg>
