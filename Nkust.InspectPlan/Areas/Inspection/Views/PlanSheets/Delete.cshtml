@@ -1,0 +1,17 @@
+@model PlanSheetEditViewModel
+@{
+    ViewData["Title"] = "刪除平面圖";
+}
+
+<section lang="zh-Hant">
+    @await Html.PartialAsync("_Breadcrumb", (Model.Project, Model.Sheet, "刪除"))
+    <h1>刪除平面圖</h1>
+    <p>確定要刪除平面圖「@Model.Sheet!.Name」嗎？平面圖上還有標記點時無法刪除。</p>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <input type="hidden" name="rowVersion" value="@Model.RowVersion" />
+        <button type="submit" class="btn btn-danger">刪除</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">取消</a>
+    </form>
+</section>

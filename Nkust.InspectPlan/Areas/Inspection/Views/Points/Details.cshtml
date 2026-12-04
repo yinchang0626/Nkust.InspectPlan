@@ -1,0 +1,72 @@
+@model PointDetailsViewModel
+@{
+    var p = Model.Point;
+    ViewData["Title"] = $"標記點 {p.Number}";
+}
+
+<section lang="zh-Hant">
+    @await Html.PartialAsync("_Breadcrumb", (Model.Project, Model.Sheet, $"標記點 {p.Number}"))
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0">標記點 @p.Number</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-outline-primary">編輯</a>
+            <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-outline-danger">刪除</a>
+        </div>
+    </div>
+
+    <partial name="_Summary" model="p" />
+    <p class="form-text">區域與缺失顯示的是選取當時的名稱。</p>
+
+    <h2 class="h4 mt-4">照片</h2>
+    @if (p.Photos.Count == 0)
+    {
+        <p class="text-muted">尚未登記照片。</p>
+    }
+    else
+    {
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">順序</th>
+                    <th scope="col">檔名</th>
+                    <th scope="col">儲存位置</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var photo in p.Photos)
+                {
+                    <tr>
+                        <td>@photo.SortOrder</td>
+                        <td>@photo.FileName</td>
+                        <td><code>@photo.StoragePath</code></td>
+                        <td class="text-end">
+                            <form asp-action="RemovePhoto" asp-route-id="@p.Id" asp-route-photoId="@photo.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-link text-danger p-0">移除</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <form asp-action="AddPhoto" asp-route-id="@p.Id" method="post" class="row g-2 align-items-end col-lg-10">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="col-md-4">
+            <label asp-for="NewPhoto.FileName" class="form-label">檔名</label>
+            <input asp-for="NewPhoto.FileName" class="form-control" maxlength="256" />
+            <span asp-validation-for="NewPhoto.FileName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="NewPhoto.StoragePath" class="form-label">儲存位置</label>
+            <input asp-for="NewPhoto.StoragePath" class="form-control" maxlength="512" />
+            <span asp-validation-for="NewPhoto.StoragePath" class="text-danger"></span>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-primary w-100">登記照片</button>
+        </div>
+        <div class="col-12 form-text">照片上傳尚未提供，請先填入檔名與儲存位置。</div>
+    </form>
+</section>

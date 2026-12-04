@@ -1,0 +1,21 @@
+@model PointFormViewModel
+@{
+    ViewData["Title"] = "新增標記點";
+}
+
+<section lang="zh-Hant" class="col-lg-8">
+    @await Html.PartialAsync("_Breadcrumb", (Model.Project, Model.Sheet, "新增標記點"))
+    <h1>新增標記點</h1>
+    <p class="text-muted">編號由系統自動給定。</p>
+
+    <form asp-action="Create" asp-route-planSheetId="@Model.Sheet!.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <partial name="_Fields" model="Model" />
+        <button type="submit" class="btn btn-primary">建立</button>
+        <a asp-controller="PlanSheets" asp-action="Details" asp-route-id="@Model.Sheet.Id" class="btn btn-link">取消</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

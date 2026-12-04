@@ -1,0 +1,16 @@
+@model (ProjectDto? Project, PlanSheetDto? Sheet, string Current)
+
+<nav aria-label="位置">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Projects" asp-action="Index">案件</a></li>
+        @if (Model.Project is not null)
+        {
+            <li class="breadcrumb-item"><a asp-controller="Projects" asp-action="Details" asp-route-id="@Model.Project.Id">@Model.Project.Code @Model.Project.Name</a></li>
+        }
+        @if (Model.Sheet is not null)
+        {
+            <li class="breadcrumb-item"><a asp-controller="PlanSheets" asp-action="Details" asp-route-id="@Model.Sheet.Id">@Model.Sheet.Name</a></li>
+        }
+        <li class="breadcrumb-item active" aria-current="page">@Model.Current</li>
+    </ol>
+</nav>

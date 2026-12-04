@@ -1,0 +1,20 @@
+@model PointDetailsViewModel
+@{
+    var p = Model.Point;
+    ViewData["Title"] = $"刪除標記點 {p.Number}";
+}
+
+<section lang="zh-Hant">
+    @await Html.PartialAsync("_Breadcrumb", (Model.Project, Model.Sheet, $"刪除標記點 {p.Number}"))
+    <h1>刪除標記點 @p.Number</h1>
+    <p>確定要刪除這個標記點嗎？編號 @p.Number 之後不會再被使用。</p>
+
+    <partial name="_Summary" model="p" />
+
+    <form asp-action="Delete" asp-route-id="@p.Id" method="post">
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <input type="hidden" name="rowVersion" value="@p.RowVersion" />
+        <button type="submit" class="btn btn-danger">刪除</button>
+        <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-link">取消</a>
+    </form>
+</section>
