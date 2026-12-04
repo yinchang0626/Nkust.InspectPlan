@@ -1,0 +1,89 @@
+<section class="page">
+  <div class="page-head">
+    <h1>驗屋案件</h1>
+    <button class="primary" type="button" (click)="openCreate()">
+      <i class="bi bi-plus-lg"></i> 新增案件
+    </button>
+  </div>
+
+  <form class="search" (ngSubmit)="load(1)">
+    <input
+      name="search"
+      type="search"
+      placeholder="搜尋案件編號、名稱或地址"
+      aria-label="搜尋案件"
+      [(ngModel)]="search"
+    />
+    <button type="submit"><i class="bi bi-search"></i> 搜尋</button>
+  </form>
+
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+
+  @if (result(); as r) {
+    @if (r.items.length) {
+      <ul class="project-list">
+        @for (p of r.items; track p.id) {
+          <li>
+            <a [routerLink]="['/projects', p.id]">
+              <span class="code">{{ p.code }}</span>
+              <strong>{{ p.name }}</strong>
+              <span class="muted">{{ p.address }}</span>
+              <span class="muted numeric">{{ p.inspectionDate ?? '未排定' }}</span>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+          </li>
+        }
+      </ul>
+      <nav class="pager" aria-label="分頁">
+        <button type="button" [disabled]="r.page <= 1 || loading()" (click)="load(r.page - 1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span class="numeric"
+          >{{ r.page }} / {{ r.totalPages || 1 }}，共 {{ r.totalCount }} 筆</span
+        >
+        <button
+          type="button"
+          [disabled]="r.page >= r.totalPages || loading()"
+          (click)="load(r.page + 1)"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </nav>
+    } @else {
+      <p class="empty">沒有符合的案件。</p>
+    }
+  } @else if (loading()) {
+    <p class="empty">載入中…</p>
+  }
+</section>
+
+@if (creating()) {
+  <div class="backdrop" (click)="creating.set(false)"></div>
+  <form class="dialog" (ngSubmit)="create()" aria-label="新增案件">
+    <div class="panel-title">
+      <h2>新增案件</h2>
+      <button type="button" aria-label="關閉" (click)="creating.set(false)">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <label for="p-code">案件編號</label>
+    <input id="p-code" name="code" required maxlength="32" [(ngModel)]="draft.code" />
+    <label for="p-name">案件名稱</label>
+    <input id="p-name" name="name" required maxlength="128" [(ngModel)]="draft.name" />
+    <label for="p-address">驗屋地址</label>
+    <input id="p-address" name="address" maxlength="256" [(ngModel)]="draft.address" />
+    <label for="p-date">預定驗屋日期</label>
+    <input id="p-date" name="inspectionDate" type="date" [(ngModel)]="draft.inspectionDate" />
+    <label for="p-remark">備註</label>
+    <textarea id="p-remark" name="remark" rows="3" [(ngModel)]="draft.remark"></textarea>
+    @if (createError()) {
+      <p class="alert" role="alert">{{ createError() }}</p>
+    }
+    <div class="form-actions">
+      <button type="button" (click)="creating.set(false)">取消</button>
+      <button class="primary" type="submit"><i class="bi bi-check-lg"></i> 建立並開啟</button>
+    </div>
+  </form>
+}

@@ -1,0 +1,305 @@
+<div class="workbench">
+  <nav class="toolbar" aria-label="圖面工具">
+    <a class="icon-link" routerLink="/" title="回案件列表" aria-label="回案件列表">
+      <i class="bi bi-arrow-left"></i>
+    </a>
+    <span class="project-name">
+      @if (project(); as p) {
+        <strong>{{ p.name }}</strong> <span class="muted">{{ p.code }}</span>
+      }
+    </span>
+    <span class="divider"></span>
+    <select
+      class="sheet-select"
+      aria-label="平面圖"
+      [disabled]="!!draft() || !sheets().length"
+      [value]="activeSheet()?.id ?? ''"
+      (change)="switchSheet($any($event.target).value)"
+    >
+      @for (s of sheets(); track s.id) {
+        <option [value]="s.id" [selected]="s.id === activeSheet()?.id">{{ s.name }}</option>
+      } @empty {
+        <option value="">尚無平面圖</option>
+      }
+    </select>
+    <button
+      type="button"
+      title="加入平面圖"
+      aria-label="加入平面圖"
+      [disabled]="!!draft() || !project()"
+      (click)="openAddSheet()"
+    >
+      <i class="bi bi-file-earmark-plus"></i>
+    </button>
+    <span class="divider"></span>
+    <div class="segmented">
+      <button
+        type="button"
+        title="瀏覽"
+        aria-label="瀏覽"
+        [attr.aria-pressed]="mode() === 'pan'"
+        (click)="setMode('pan')"
+      >
+        <i class="bi bi-hand-index"></i></button
+      ><button
+        type="button"
+        title="新增標記點"
+        aria-label="新增標記點"
+        [attr.aria-pressed]="mode() === 'add'"
+        [disabled]="!activeSheet()"
+        (click)="setMode('add')"
+      >
+        <i class="bi bi-pin-map"></i>
+      </button>
+    </div>
+    <button type="button" title="放大" aria-label="放大" (click)="zoom(0.5)">
+      <i class="bi bi-plus-lg"></i></button
+    ><button type="button" title="縮小" aria-label="縮小" (click)="zoom(-0.5)">
+      <i class="bi bi-dash-lg"></i></button
+    ><button type="button" title="符合圖面" aria-label="符合圖面" (click)="fit()">
+      <i class="bi bi-arrows-fullscreen"></i>
+    </button>
+    <span class="numeric zoom">{{ zoomText() }}</span>
+    <span class="spacer"></span>
+    <output class="count">{{ points().length }} 點</output>
+    <button type="button" [disabled]="!!draft() || !sheets().length" (click)="openReport()">
+      <i class="bi bi-file-earmark-text"></i> 檢視紀錄
+    </button>
+  </nav>
+
+  @if (error()) {
+    <p class="alert banner" role="alert">{{ error() }}</p>
+  }
+
+  <main class="workspace">
+    <div #map class="map" aria-label="平面圖" tabindex="0"></div>
+    @if (!activeSheet() && project()) {
+      <div class="map-empty">
+        <p>這個案件還沒有平面圖。</p>
+        <button class="primary" type="button" (click)="openAddSheet()">
+          <i class="bi bi-file-earmark-plus"></i> 加入平面圖
+        </button>
+      </div>
+    }
+
+    @if (draft(); as d) {
+      <aside #editor class="editor" aria-label="標記點編輯">
+        <form (ngSubmit)="save()">
+          <div class="panel-title">
+            <h2>{{ d.id ? '標記點 ' + d.number : '新標記點' }}</h2>
+            <button type="button" title="取消" aria-label="取消" (click)="cancel()">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+          <p class="hint">
+            {{ d.id ? '可拖曳標記調整位置。' : '編號於儲存後由系統給定；可拖曳標記調整位置。' }}
+          </p>
+
+          <label for="zone">區域</label>
+          <select
+            id="zone"
+            name="zone"
+            [ngModel]="d.zoneId"
+            (ngModelChange)="patchDraft({ zoneId: $event })"
+          >
+            <option [ngValue]="null">（未指定）</option>
+            @for (z of zoneOptions(); track z.id) {
+              <option [ngValue]="z.id">{{ z.label }}</option>
+            }
+          </select>
+
+          <fieldset>
+            <legend>缺失項目</legend>
+            <div class="tags">
+              @for (defect of defectOptions(); track defect.id) {
+                <label>
+                  <input
+                    type="checkbox"
+                    [checked]="d.defectIds.includes(defect.id)"
+                    (change)="toggleDefect(defect.id, $any($event.target).checked)"
+                  />
+                  {{ defect.label }}
+                </label>
+              } @empty {
+                <span class="muted">尚未建立缺失定義</span>
+              }
+            </div>
+          </fieldset>
+
+          <label for="note">備註</label>
+          <textarea
+            id="note"
+            name="note"
+            rows="3"
+            maxlength="2048"
+            [ngModel]="d.note"
+            (ngModelChange)="patchDraft({ note: $event })"
+          ></textarea>
+
+          <div class="photo-title">
+            <span>現場照片</span>
+            <button
+              type="button"
+              title="加入照片"
+              aria-label="加入照片"
+              (click)="photoInput.click()"
+            >
+              <i class="bi bi-camera"></i>
+            </button>
+          </div>
+          <input
+            #photoInput
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            (change)="addPhotos(photoInput.files); photoInput.value = ''"
+          />
+          <div class="photos">
+            @for (photo of d.photos; track $index) {
+              <figure [title]="photo.fileName">
+                @if (photo.previewUrl) {
+                  <img [src]="photo.previewUrl" [alt]="photo.fileName" />
+                } @else {
+                  <div class="photo-missing">
+                    <i class="bi bi-image"></i><span>{{ photo.fileName }}</span>
+                  </div>
+                }
+                <button
+                  type="button"
+                  title="移除照片"
+                  [attr.aria-label]="'移除 ' + photo.fileName"
+                  (click)="removePhoto(photo)"
+                >
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </figure>
+            }
+          </div>
+
+          @if (editorError()) {
+            <p class="alert" role="alert">{{ editorError() }}</p>
+          }
+
+          <div class="form-actions">
+            @if (d.id) {
+              <button
+                class="danger"
+                type="button"
+                title="刪除標記點"
+                aria-label="刪除標記點"
+                [disabled]="busy()"
+                (click)="remove()"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            }
+            <button type="button" [disabled]="busy()" (click)="cancel()">取消</button>
+            <button class="primary" type="submit" [disabled]="busy()">
+              <i class="bi bi-check-lg"></i> {{ busy() ? '儲存中…' : '儲存' }}
+            </button>
+          </div>
+        </form>
+      </aside>
+    }
+  </main>
+
+  <footer class="statusbar">
+    <span>
+      @if (activeSheet(); as s) {
+        {{ s.imageWidth }} × {{ s.imageHeight }}
+      }
+    </span>
+    <span role="status">{{ status() }}</span>
+  </footer>
+</div>
+
+@if (addingSheet()) {
+  <div class="backdrop" (click)="addingSheet.set(false)"></div>
+  <form class="dialog" (ngSubmit)="createSheet()" aria-label="加入平面圖">
+    <div class="panel-title">
+      <h2>加入平面圖</h2>
+      <button type="button" aria-label="關閉" (click)="addingSheet.set(false)">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <label for="s-name">圖面名稱</label>
+    <input id="s-name" name="name" required maxlength="128" [(ngModel)]="sheetDraft.name" />
+    <label for="s-path">圖檔位置</label>
+    <input
+      id="s-path"
+      name="imagePath"
+      required
+      maxlength="512"
+      placeholder="/images/plans/1f.png 或 https://…"
+      [(ngModel)]="sheetDraft.imagePath"
+    />
+    <p class="hint">
+      後端目前只登記圖檔路徑，尚未提供上傳。可填網站 wwwroot 下的路徑，或使用內建示意圖：
+    </p>
+    <div class="samples">
+      @for (sample of samplePlans; track sample.path) {
+        <button type="button" (click)="useSample(sample)">
+          <i class="bi bi-image"></i> {{ sample.name }}
+        </button>
+      }
+    </div>
+    @if (assetUrl(sheetDraft.imagePath); as preview) {
+      <img class="sheet-preview" [src]="preview" alt="圖檔預覽" />
+    }
+    @if (sheetError()) {
+      <p class="alert" role="alert">{{ sheetError() }}</p>
+    }
+    <div class="form-actions">
+      <button type="button" (click)="addingSheet.set(false)">取消</button>
+      <button class="primary" type="submit"><i class="bi bi-check-lg"></i> 加入</button>
+    </div>
+  </form>
+}
+
+@if (report(); as sections) {
+  <div class="backdrop" (click)="report.set(null)"></div>
+  <div class="dialog wide" role="dialog" aria-label="驗屋紀錄">
+    <div class="panel-title">
+      <h2>驗屋紀錄 · {{ project()?.name }}</h2>
+      <button type="button" aria-label="關閉紀錄" (click)="report.set(null)">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    @for (section of sections; track section.sheet.id) {
+      <section>
+        <h3>{{ section.sheet.name }} · {{ section.points.length }} 點</h3>
+        <div class="report-plan">
+          <img [src]="assetUrl(section.sheet.imagePath)" [alt]="section.sheet.name" />
+          @for (p of section.points; track p.id) {
+            <span class="report-pin" [style.left.%]="p.x * 100" [style.top.%]="p.y * 100">{{
+              p.number
+            }}</span>
+          }
+        </div>
+        @for (p of section.points; track p.id) {
+          <article>
+            <h4>#{{ p.number }} {{ p.zoneName ?? '未指定區域' }}</h4>
+            @if (p.defects.length) {
+              <p>
+                @for (d of p.defects; track d.defectId; let last = $last) {
+                  {{ d.name }}{{ last ? '' : '、' }}
+                }
+              </p>
+            }
+            @if (p.note) {
+              <p class="note">{{ p.note }}</p>
+            }
+            @for (photo of p.photos; track photo.id) {
+              @if (photoUrl(photo.id, photo.storagePath); as src) {
+                <img [src]="src" [alt]="photo.fileName" />
+              } @else {
+                <span class="photo-chip"><i class="bi bi-image"></i> {{ photo.fileName }}</span>
+              }
+            }
+          </article>
+        }
+      </section>
+    }
+  </div>
+}
