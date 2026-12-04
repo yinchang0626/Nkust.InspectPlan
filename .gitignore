@@ -20,3 +20,6 @@ secrets.json
 *.publishsettings
 *.pfx
 *.p12
+
+# 客戶提供的參考文件（含個案資料），不放進公開倉庫
+docs/attachments/
