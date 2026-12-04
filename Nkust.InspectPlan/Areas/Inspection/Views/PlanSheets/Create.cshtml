@@ -1,0 +1,42 @@
+@model PlanSheetCreateViewModel
+@{
+    ViewData["Title"] = "新增平面圖";
+}
+
+<section lang="zh-Hant" class="col-lg-8">
+    @await Html.PartialAsync("_Breadcrumb", (Model.Project, (PlanSheetDto?)null, "新增平面圖"))
+    <h1>新增平面圖</h1>
+
+    <form asp-action="Create" asp-route-projectId="@Model.Project!.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" maxlength="128" placeholder="例如 1F、2F" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ImagePath" class="form-label"></label>
+            <input asp-for="ImagePath" class="form-control" maxlength="512" aria-describedby="image-path-help" />
+            <div id="image-path-help" class="form-text">圖檔上傳尚未提供，請先填入圖檔的儲存位置或網址。</div>
+            <span asp-validation-for="ImagePath" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="ImageWidth" class="form-label"></label>
+                <input asp-for="ImageWidth" class="form-control" min="1" />
+                <span asp-validation-for="ImageWidth" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="ImageHeight" class="form-label"></label>
+                <input asp-for="ImageHeight" class="form-control" min="1" />
+                <span asp-validation-for="ImageHeight" class="text-danger"></span>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">建立</button>
+        <a asp-controller="Projects" asp-action="Details" asp-route-id="@Model.Project.Id" class="btn btn-link">取消</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

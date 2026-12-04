@@ -1,0 +1,65 @@
+@model ProjectDetailsViewModel
+@{
+    var p = Model.Project;
+    ViewData["Title"] = p.Name;
+}
+
+<section lang="zh-Hant">
+    @await Html.PartialAsync("_Breadcrumb", ((ProjectDto?)null, (PlanSheetDto?)null, p.Code + " " + p.Name))
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0">@p.Name</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-outline-primary">編輯</a>
+            <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-outline-danger">刪除</a>
+        </div>
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-2">案件編號</dt>
+        <dd class="col-sm-10">@p.Code</dd>
+        <dt class="col-sm-2">驗屋地址</dt>
+        <dd class="col-sm-10">@(p.Address ?? "—")</dd>
+        <dt class="col-sm-2">預定驗屋日期</dt>
+        <dd class="col-sm-10">@(p.InspectionDate?.ToString("yyyy-MM-dd") ?? "未排定")</dd>
+        <dt class="col-sm-2">備註</dt>
+        <dd class="col-sm-10" style="white-space: pre-line">@(p.Remark ?? "—")</dd>
+    </dl>
+
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+        <h2 class="h4 mb-0">平面圖</h2>
+        <a asp-controller="PlanSheets" asp-action="Create" asp-route-projectId="@p.Id" class="btn btn-primary btn-sm">新增平面圖</a>
+    </div>
+
+    @if (Model.PlanSheets.Count == 0)
+    {
+        <p class="text-muted">尚未建立平面圖。</p>
+    }
+    else
+    {
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">圖面名稱</th>
+                    <th scope="col">圖檔位置</th>
+                    <th scope="col">尺寸</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model.PlanSheets)
+                {
+                    <tr>
+                        <td><a asp-controller="PlanSheets" asp-action="Details" asp-route-id="@s.Id">@s.Name</a></td>
+                        <td><code>@s.ImagePath</code></td>
+                        <td>@s.ImageWidth × @s.ImageHeight</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-controller="PlanSheets" asp-action="Edit" asp-route-id="@s.Id">改名</a> |
+                            <a asp-controller="PlanSheets" asp-action="Delete" asp-route-id="@s.Id" class="text-danger">刪除</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>

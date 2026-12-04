@@ -1,0 +1,21 @@
+@model ProjectFormViewModel
+@{
+    ViewData["Title"] = "編輯案件";
+}
+
+<section lang="zh-Hant" class="col-lg-8">
+    @await Html.PartialAsync("_Breadcrumb", ((ProjectDto?)null, (PlanSheetDto?)null, "編輯案件"))
+    <h1>編輯案件</h1>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <input type="hidden" asp-for="RowVersion" />
+        <partial name="_Fields" model="Model" />
+        <button type="submit" class="btn btn-primary">儲存</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">取消</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
