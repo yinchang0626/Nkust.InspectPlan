@@ -4,5 +4,14 @@
 
 <section lang="zh-Hant">
     <h1>基本資料</h1>
-    <p>維護所有驗屋廠商共用的缺失定義與區域選項。</p>
+    <p>維護所有驗屋廠商共用的缺失定義與區域選項，供標記點選用。</p>
+
+    <div class="list-group col-md-6">
+        <a class="list-group-item list-group-item-action" asp-controller="Defects" asp-action="Index">
+            <strong>缺失定義</strong><br /><small class="text-muted">例如裂縫、刮傷、滲水</small>
+        </a>
+        <a class="list-group-item list-group-item-action" asp-controller="Zones" asp-action="Index">
+            <strong>區域</strong><br /><small class="text-muted">例如廚房、主臥、浴室</small>
+        </a>
+    </div>
 </section>

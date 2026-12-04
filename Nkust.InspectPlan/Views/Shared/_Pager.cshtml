@@ -1,0 +1,20 @@
+@model (int Page, int TotalPages, int TotalCount, string? Search)
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="分頁" class="d-flex justify-content-between align-items-center">
+        <span class="text-muted">共 @Model.TotalCount 筆，第 @Model.Page / @Model.TotalPages 頁</span>
+        <ul class="pagination mb-0">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-search="@Model.Search">上一頁</a>
+            </li>
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-search="@Model.Search">下一頁</a>
+            </li>
+        </ul>
+    </nav>
+}
+else
+{
+    <p class="text-muted">共 @Model.TotalCount 筆</p>
+}

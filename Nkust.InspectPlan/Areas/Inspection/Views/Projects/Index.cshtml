@@ -1,0 +1,58 @@
+@model ProjectListViewModel
+@{
+    ViewData["Title"] = "案件";
+    var result = Model.Result;
+}
+
+<section lang="zh-Hant">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0">案件</h1>
+        <a class="btn btn-primary" asp-action="Create">新增案件</a>
+    </div>
+
+    <form method="get" asp-action="Index" class="row g-2 mb-3" role="search">
+        <div class="col-auto">
+            <label for="search" class="visually-hidden">搜尋編號、名稱或地址</label>
+            <input id="search" name="search" value="@Model.Search" class="form-control" placeholder="搜尋編號、名稱或地址" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-secondary">搜尋</button>
+        </div>
+    </form>
+
+    @if (result.Items.Count == 0)
+    {
+        <p class="text-muted">沒有案件。</p>
+    }
+    else
+    {
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">案件編號</th>
+                    <th scope="col">案件名稱</th>
+                    <th scope="col">驗屋地址</th>
+                    <th scope="col">預定驗屋日期</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in result.Items)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@item.Id">@item.Code</a></td>
+                        <td>@item.Name</td>
+                        <td>@item.Address</td>
+                        <td>@item.InspectionDate?.ToString("yyyy-MM-dd")</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@item.Id">編輯</a> |
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger">刪除</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <partial name="_Pager" model="(result.Page, result.TotalPages, result.TotalCount, Model.Search)" />
+    }
+</section>

@@ -5,6 +5,7 @@
 | [system-analysis.md](system-analysis.md) | 系統分析書：業務背景、範圍、使用案例、畫面、功能與非功能需求、未決事項 |
 | [GLOSSARY.md](GLOSSARY.md) | 驗屋業務名詞表 |
 | [modules/](modules/README.md) | 模組（MVC Area）與各模組的資料欄位、頁面、驗證規則 |
+| [api.md](api.md) | Web API 路由與共通規則 |
 | [attachments/](attachments/) | 客戶提供的參考 PDF：LAXSY 基本操作說明、113.04.29 1201 房 LAXCY 報告 |
 | [reference/plan-workbench-prototype.md](reference/plan-workbench-prototype.md) | 舊專案平面圖互動原型的說明（英文） |
 
