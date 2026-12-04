@@ -51,6 +51,12 @@ namespace Nkust.InspectPlan
 
             var app = builder.Build();
 
+            // 開發環境示範資料（可用設定 SeedDemoData=false 關閉）。
+            if (app.Environment.IsDevelopment() && app.Configuration.GetValue("SeedDemoData", true))
+            {
+                DevelopmentSeeder.SeedAsync(app.Services).GetAwaiter().GetResult();
+            }
+
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {

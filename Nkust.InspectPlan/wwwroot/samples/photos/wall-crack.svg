@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+<rect width="800" height="600" fill="#e9e4da"/><path d="M180 40 L240 150 L215 210 L300 330 L280 400 L360 520" fill="none" stroke="#5a5148" stroke-width="5" stroke-linejoin="round"/><path d="M300 330 L380 360" fill="none" stroke="#5a5148" stroke-width="3"/>
+<rect x="0" y="540" width="800" height="60" fill="#000" opacity="0.55"/>
+<text x="24" y="580" font-size="24" fill="#fff">牆面裂縫</text>
+<text x="776" y="580" text-anchor="end" font-size="18" fill="#ddd">示範照片</text>
+</svg>

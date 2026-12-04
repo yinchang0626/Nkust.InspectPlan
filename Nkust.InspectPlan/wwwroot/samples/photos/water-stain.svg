@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+<rect width="800" height="600" fill="#f1eee8"/><ellipse cx="420" cy="230" rx="210" ry="150" fill="#c9b98f" opacity="0.55"/><ellipse cx="400" cy="260" rx="130" ry="95" fill="#a8925e" opacity="0.5"/><path d="M400 330 Q395 420 405 520" stroke="#a8925e" stroke-width="10" opacity="0.5" fill="none"/>
+<rect x="0" y="540" width="800" height="60" fill="#000" opacity="0.55"/>
+<text x="24" y="580" font-size="24" fill="#fff">壁面滲水水漬</text>
+<text x="776" y="580" text-anchor="end" font-size="18" fill="#ddd">示範照片</text>
+</svg>
