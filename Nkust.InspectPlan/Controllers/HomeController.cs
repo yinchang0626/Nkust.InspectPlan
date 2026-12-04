@@ -6,23 +6,9 @@ namespace Nkust.InspectPlan.Controllers
 {
     public class HomeController : Controller
     {
-        [HttpGet]
         public IActionResult Index()
         {
-            return View(new StudentViewModel());
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Index([FromForm] StudentViewModel student)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(student);
-            }
-
-            ViewData["StudentSubmitted"] = true;
-            return View(student);
+            return View();
         }
 
         public IActionResult Privacy(string id)

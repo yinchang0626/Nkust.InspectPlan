@@ -1,32 +1,7 @@
-﻿@model StudentViewModel
-
-@{
-    ViewData["Title"] = "學生資料";
+﻿@{
+    ViewData["Title"] = "首頁";
 }
 
-<section class="col-md-6" lang="zh-Hant">
-    <h1>學生資料</h1>
-
-    @if (ViewData["StudentSubmitted"] is true)
-    {
-        <div class="alert alert-success" role="status">已收到學生資料。</div>
-    }
-
-    <form asp-controller="Home" asp-action="Index" method="post">
-        <div class="mb-3">
-            <label asp-for="No" class="form-label"></label>
-            <input asp-for="No" class="form-control" aria-describedby="no-error" />
-            <span asp-validation-for="No" id="no-error" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="Name" class="form-label"></label>
-            <input asp-for="Name" class="form-control" autocomplete="name" aria-describedby="name-error" />
-            <span asp-validation-for="Name" id="name-error" class="text-danger"></span>
-        </div>
-        <button type="submit" class="btn btn-primary">送出</button>
-    </form>
+<section lang="zh-Hant">
+    <h1>Nkust.InspectPlan</h1>
 </section>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
