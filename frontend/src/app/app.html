@@ -1,0 +1,14 @@
+<header class="app-header">
+  <a class="brand" routerLink="/">InspectPlan <small>圖面工作台</small></a>
+  <span class="spacer"></span>
+</header>
+
+@if (session.needsLogin()) {
+  <div class="login-banner" role="alert">
+    <i class="bi bi-person-lock"></i>
+    <span>尚未登入或登入已過期。</span>
+    <a class="primary button" [href]="session.loginUrl()" target="_self">登入網站</a>
+  </div>
+}
+
+<router-outlet />
