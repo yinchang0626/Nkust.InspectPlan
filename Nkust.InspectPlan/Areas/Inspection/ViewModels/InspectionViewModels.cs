@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Nkust.InspectPlan.Areas.Inspection.Services;
+using Nkust.InspectPlan.Areas.Inspection.InspectionPoints;
+using Nkust.InspectPlan.Areas.Inspection.PlanSheets;
+using Nkust.InspectPlan.Areas.Inspection.Projects;
 using Nkust.InspectPlan.Services;
 
 namespace Nkust.InspectPlan.Areas.Inspection.ViewModels
@@ -7,7 +9,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.ViewModels
     public class ProjectListViewModel
     {
         public string? Search { get; init; }
-        public PagedResult<ProjectDto> Result { get; init; } = new([], 1, ProjectService.PageSize, 0);
+        public PagedResult<ProjectDto> Result { get; init; } = new([], 1, ProjectQueries.PageSize, 0);
     }
 
     public class ProjectFormViewModel : ProjectInput

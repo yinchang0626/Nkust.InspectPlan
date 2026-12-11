@@ -1,0 +1,21 @@
+@model DefectFormViewModel
+@{
+    const string name = "缺失定義";
+    ViewData["Title"] = "編輯" + name;
+}
+
+<section lang="zh-Hant" class="col-md-6">
+    <h1>編輯@(name)</h1>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <input type="hidden" asp-for="RowVersion" />
+        <partial name="_Fields" model="Model" />
+        <button type="submit" class="btn btn-primary">儲存</button>
+        <a asp-action="Index" class="btn btn-link">返回列表</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

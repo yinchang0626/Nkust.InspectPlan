@@ -1,0 +1,20 @@
+@model ZoneFormViewModel
+@{
+    const string name = "區域";
+    ViewData["Title"] = "新增" + name;
+}
+
+<section lang="zh-Hant" class="col-md-6">
+    <h1>新增@(name)</h1>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <partial name="_Fields" model="Model" />
+        <button type="submit" class="btn btn-primary">建立</button>
+        <a asp-action="Index" class="btn btn-link">返回列表</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

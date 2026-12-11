@@ -5,8 +5,11 @@ using Microsoft.Extensions.WebEncoders;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using Microsoft.EntityFrameworkCore;
-using Nkust.InspectPlan.Areas.BasicData.Services;
-using Nkust.InspectPlan.Areas.Inspection.Services;
+using Nkust.InspectPlan.Areas.BasicData.Defects;
+using Nkust.InspectPlan.Areas.BasicData.Zones;
+using Nkust.InspectPlan.Areas.Inspection.InspectionPoints;
+using Nkust.InspectPlan.Areas.Inspection.PlanSheets;
+using Nkust.InspectPlan.Areas.Inspection.Projects;
 using Nkust.InspectPlan.Data;
 using Nkust.InspectPlan.Services;
 
@@ -20,8 +23,10 @@ namespace Nkust.InspectPlan
 
             // Add services to the container.
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-            builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(connectionString));
+            builder.Services.AddSingleton<AuditingInterceptor>();
+            builder.Services.AddDbContext<ApplicationDbContext>((services, options) =>
+                options.UseSqlServer(connectionString).AddInterceptors(services.GetRequiredService<AuditingInterceptor>()));
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
@@ -35,13 +40,29 @@ namespace Nkust.InspectPlan
                 options.Events.OnRedirectToAccessDenied = context => ApiAwareRedirect(context, StatusCodes.Status403Forbidden);
             });
 
-            // 業務服務：MVC 與 API Controller 共用。
+            // 每個聚合：Repository（寫入端）、Commands（寫入流程）、Queries（讀取投影）。MVC 與 API Controller 共用。
             builder.Services.AddScoped<CurrentCompany>();
-            builder.Services.AddScoped<DefectService>();
-            builder.Services.AddScoped<ZoneService>();
-            builder.Services.AddScoped<ProjectService>();
-            builder.Services.AddScoped<PlanSheetService>();
-            builder.Services.AddScoped<InspectionPointService>();
+
+            builder.Services.AddScoped<IDefectRepository, DefectRepository>();
+            builder.Services.AddScoped<DefectCommands>();
+            builder.Services.AddScoped<DefectQueries>();
+
+            builder.Services.AddScoped<IZoneRepository, ZoneRepository>();
+            builder.Services.AddScoped<ZoneCommands>();
+            builder.Services.AddScoped<ZoneQueries>();
+
+            builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+            builder.Services.AddScoped<ProjectCommands>();
+            builder.Services.AddScoped<ProjectQueries>();
+
+            builder.Services.AddScoped<IPlanSheetRepository, PlanSheetRepository>();
+            builder.Services.AddScoped<PlanSheetCommands>();
+            builder.Services.AddScoped<PlanSheetQueries>();
+
+            builder.Services.AddScoped<IInspectionPointRepository, InspectionPointRepository>();
+            builder.Services.AddScoped<IBasicDataLookup, BasicDataLookup>();
+            builder.Services.AddScoped<InspectionPointCommands>();
+            builder.Services.AddScoped<InspectionPointQueries>();
             builder.Services.AddHttpContextAccessor();
 
             // 頁面輸出的中文不轉成 &#x...; 字元參照（預設只允許 Basic Latin）。

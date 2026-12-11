@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
-using Nkust.InspectPlan.Areas.Inspection.Services;
+using Nkust.InspectPlan.Areas.Inspection.PlanSheets;
+using Nkust.InspectPlan.Areas.Inspection.Projects;
 using Nkust.InspectPlan.Areas.Inspection.ViewModels;
 
 namespace Nkust.InspectPlan.Areas.Inspection.Controllers
 {
     /// <summary>案件管理：/Inspection/Projects</summary>
-    public class ProjectsController(ProjectService projects, PlanSheetService sheets) : InspectionControllerBase
+    public class ProjectsController(ProjectQueries projects, ProjectCommands commands, PlanSheetQueries sheets) : InspectionControllerBase
     {
         [HttpGet]
         public async Task<IActionResult> Index(string? search, int page = 1)
@@ -39,7 +40,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
                 return View(form);
             }
 
-            var result = await projects.CreateAsync(form);
+            var result = await commands.CreateAsync(form);
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(Details), new { id = result.Value!.Id });
@@ -65,7 +66,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
                 return View(form);
             }
 
-            var result = await projects.UpdateAsync(id, form);
+            var result = await commands.UpdateAsync(id, form);
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(Details), new { id });
@@ -86,7 +87,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(Guid id, string? rowVersion)
         {
-            var result = await projects.DeleteAsync(id, rowVersion);
+            var result = await commands.DeleteAsync(id, rowVersion);
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(Index));
