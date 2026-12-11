@@ -18,6 +18,8 @@ namespace Nkust.InspectPlan.Services
     /// <summary>服務層回傳結果。MVC Controller 轉成 ModelState，API Controller 轉成 HTTP 狀態碼。</summary>
     public class ServiceResult
     {
+        public const string ConcurrencyMessage = "這筆資料已被其他人修改或刪除，請重新載入後再試。";
+
         public ServiceStatus Status { get; protected init; }
         public string? Message { get; protected init; }
         public IReadOnlyDictionary<string, string[]> Errors { get; protected init; } = new Dictionary<string, string[]>();
@@ -27,6 +29,7 @@ namespace Nkust.InspectPlan.Services
         public static ServiceResult Ok() => new() { Status = ServiceStatus.Ok };
         public static ServiceResult NotFound() => new() { Status = ServiceStatus.NotFound };
         public static ServiceResult Conflict(string message) => new() { Status = ServiceStatus.Conflict, Message = message };
+        public static ServiceResult ConcurrencyConflict() => Conflict(ConcurrencyMessage);
         public static ServiceResult Forbidden(string message) => new() { Status = ServiceStatus.Forbidden, Message = message };
         public static ServiceResult Invalid(string field, string message) =>
             new() { Status = ServiceStatus.Invalid, Errors = new Dictionary<string, string[]> { [field] = [message] } };

@@ -1,7 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Nkust.InspectPlan.Areas.BasicData.Models;
-using Nkust.InspectPlan.Areas.Inspection.Models;
+using Nkust.InspectPlan.Areas.BasicData.Defects;
+using Nkust.InspectPlan.Areas.BasicData.Zones;
+using Nkust.InspectPlan.Areas.Inspection.InspectionPoints;
+using Nkust.InspectPlan.Areas.Inspection.PlanSheets;
+using Nkust.InspectPlan.Areas.Inspection.Projects;
 using Nkust.InspectPlan.Services;
 
 namespace Nkust.InspectPlan.Data
@@ -163,8 +166,8 @@ namespace Nkust.InspectPlan.Data
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
-            var defects = await SeedOptionsAsync(db, db.Defects, Defects, (c, n) => new Defect(c, n), cancellationToken);
-            var zones = await SeedOptionsAsync(db, db.Zones, Zones, (c, n) => new Zone(c, n), cancellationToken);
+            var defects = await SeedDefectsAsync(db, cancellationToken);
+            var zones = await SeedZonesAsync(db, cancellationToken);
 
             foreach (var role in Users.SelectMany(u => u.Roles).Distinct())
             {
@@ -204,8 +207,7 @@ namespace Nkust.InspectPlan.Data
                     continue;
                 }
 
-                var project = new Project(companyRoleId, seed.Code, seed.Name);
-                project.Update(seed.Code, seed.Name, seed.Address, seed.InspectionDate, seed.Remark);
+                var project = new Project(companyRoleId, seed.Code, seed.Name, seed.Address, seed.InspectionDate, seed.Remark);
                 db.Projects.Add(project);
 
                 foreach (var sheetSeed in seed.Sheets)
@@ -213,22 +215,18 @@ namespace Nkust.InspectPlan.Data
                     var sheet = new PlanSheet(project.Id, sheetSeed.Name, sheetSeed.Image, sheetSeed.Width, sheetSeed.Height);
                     db.PlanSheets.Add(sheet);
 
-                    var number = 0;
                     foreach (var p in sheetSeed.Points)
                     {
-                        var point = new InspectionPoint(sheet.Id, ++number, p.X, p.Y);
+                        var point = new InspectionPoint(sheet.Id, sheet.AllocatePointNumber(), p.X, p.Y);
                         if (zones.TryGetValue(ZoneCode(p.Zone), out var zone))
                         {
-                            point.SetZone(zone.Id, zone.Code, zone.Name);
+                            point.ChangeZone(new ZoneSnapshot(zone.Id, zone.Code, zone.Name));
                         }
 
-                        foreach (var code in p.Defects)
-                        {
-                            if (defects.TryGetValue(code, out var defect))
-                            {
-                                point.AddDefect(defect.Id, defect.Code, defect.Name);
-                            }
-                        }
+                        var selected = p.Defects.Where(defects.ContainsKey).Select(code => defects[code]).ToList();
+                        point.ReplaceDefects(
+                            selected.Select(d => d.Id),
+                            selected.Select(d => new DefectSnapshot(d.Id, d.Code, d.Name)));
 
                         point.SetNote(p.Note);
                         foreach (var photo in p.Photos ?? [])
@@ -249,24 +247,39 @@ namespace Nkust.InspectPlan.Data
 
         private static string ZoneCode(string name) => Zones.Single(z => z.Name == name).Code;
 
-        /// <summary>依代碼補上缺少的選項（含軟刪除資料，避免撞唯一索引），回傳未刪除的選項，以代碼為鍵。</summary>
-        private static async Task<Dictionary<string, T>> SeedOptionsAsync<T>(
-            ApplicationDbContext db, DbSet<T> set, (string Code, string Name)[] seeds, Func<string, string, T> create, CancellationToken cancellationToken)
-            where T : Domain.OptionAggregateRoot
+        /// <summary>依代碼補上缺少的缺失定義（含軟刪除資料，避免撞唯一索引），回傳未刪除的，以代碼為鍵。</summary>
+        private static async Task<Dictionary<string, Defect>> SeedDefectsAsync(ApplicationDbContext db, CancellationToken cancellationToken)
         {
-            var existing = await set.IgnoreQueryFilters().ToListAsync(cancellationToken);
-            foreach (var (code, name) in seeds)
+            var existing = await db.Defects.IgnoreQueryFilters().ToListAsync(cancellationToken);
+            foreach (var (code, name) in Defects)
             {
                 if (!existing.Any(e => e.Code == code))
                 {
-                    var option = create(code, name);
-                    set.Add(option);
-                    existing.Add(option);
+                    var defect = new Defect(code, name);
+                    db.Defects.Add(defect);
+                    existing.Add(defect);
                 }
             }
 
             await db.SaveChangesAsync(cancellationToken);
+            return existing.Where(e => !e.IsDeleted).ToDictionary(e => e.Code);
+        }
 
+        /// <summary>依代碼補上缺少的區域（含軟刪除資料，避免撞唯一索引），回傳未刪除的，以代碼為鍵。</summary>
+        private static async Task<Dictionary<string, Zone>> SeedZonesAsync(ApplicationDbContext db, CancellationToken cancellationToken)
+        {
+            var existing = await db.Zones.IgnoreQueryFilters().ToListAsync(cancellationToken);
+            foreach (var (code, name) in Zones)
+            {
+                if (!existing.Any(e => e.Code == code))
+                {
+                    var zone = new Zone(code, name);
+                    db.Zones.Add(zone);
+                    existing.Add(zone);
+                }
+            }
+
+            await db.SaveChangesAsync(cancellationToken);
             return existing.Where(e => !e.IsDeleted).ToDictionary(e => e.Code);
         }
 

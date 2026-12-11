@@ -224,7 +224,7 @@ namespace Nkust.InspectPlan.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.BasicData.Models.Defect", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.BasicData.Defects.Defect", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -277,7 +277,7 @@ namespace Nkust.InspectPlan.Data.Migrations
                     b.ToTable("Defects", (string)null);
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.BasicData.Models.Zone", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.BasicData.Zones.Zone", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -330,7 +330,7 @@ namespace Nkust.InspectPlan.Data.Migrations
                     b.ToTable("Zones", (string)null);
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Models.InspectionPoint", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.InspectionPoints.InspectionPoint", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -401,7 +401,7 @@ namespace Nkust.InspectPlan.Data.Migrations
                     b.ToTable("InspectionPoints", (string)null);
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Models.PlanSheet", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.PlanSheets.PlanSheet", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -434,6 +434,9 @@ namespace Nkust.InspectPlan.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<int>("LastPointNumber")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -462,7 +465,7 @@ namespace Nkust.InspectPlan.Data.Migrations
                     b.ToTable("PlanSheets", (string)null);
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Models.Project", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Projects.Project", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -582,20 +585,20 @@ namespace Nkust.InspectPlan.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Models.InspectionPoint", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.InspectionPoints.InspectionPoint", b =>
                 {
-                    b.HasOne("Nkust.InspectPlan.Areas.Inspection.Models.PlanSheet", null)
+                    b.HasOne("Nkust.InspectPlan.Areas.Inspection.PlanSheets.PlanSheet", null)
                         .WithMany()
                         .HasForeignKey("PlanSheetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Nkust.InspectPlan.Areas.BasicData.Models.Zone", null)
+                    b.HasOne("Nkust.InspectPlan.Areas.BasicData.Zones.Zone", null)
                         .WithMany()
                         .HasForeignKey("ZoneId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.OwnsMany("Nkust.InspectPlan.Areas.Inspection.Models.PointDefect", "Defects", b1 =>
+                    b.OwnsMany("Nkust.InspectPlan.Areas.Inspection.InspectionPoints.PointDefect", "Defects", b1 =>
                         {
                             b1.Property<Guid>("InspectionPointId")
                                 .HasColumnType("uniqueidentifier");
@@ -619,7 +622,7 @@ namespace Nkust.InspectPlan.Data.Migrations
 
                             b1.ToTable("InspectionPointDefects", (string)null);
 
-                            b1.HasOne("Nkust.InspectPlan.Areas.BasicData.Models.Defect", null)
+                            b1.HasOne("Nkust.InspectPlan.Areas.BasicData.Defects.Defect", null)
                                 .WithMany()
                                 .HasForeignKey("DefectId")
                                 .OnDelete(DeleteBehavior.Restrict)
@@ -629,7 +632,7 @@ namespace Nkust.InspectPlan.Data.Migrations
                                 .HasForeignKey("InspectionPointId");
                         });
 
-                    b.OwnsMany("Nkust.InspectPlan.Areas.Inspection.Models.PointPhoto", "Photos", b1 =>
+                    b.OwnsMany("Nkust.InspectPlan.Areas.Inspection.InspectionPoints.PointPhoto", "Photos", b1 =>
                         {
                             b1.Property<Guid>("Id")
                                 .HasColumnType("uniqueidentifier");
@@ -668,16 +671,16 @@ namespace Nkust.InspectPlan.Data.Migrations
                     b.Navigation("Photos");
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Models.PlanSheet", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.PlanSheets.PlanSheet", b =>
                 {
-                    b.HasOne("Nkust.InspectPlan.Areas.Inspection.Models.Project", null)
+                    b.HasOne("Nkust.InspectPlan.Areas.Inspection.Projects.Project", null)
                         .WithMany()
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Models.Project", b =>
+            modelBuilder.Entity("Nkust.InspectPlan.Areas.Inspection.Projects.Project", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
                         .WithMany()

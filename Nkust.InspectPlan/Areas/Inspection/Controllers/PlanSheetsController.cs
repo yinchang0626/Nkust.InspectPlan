@@ -1,11 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
-using Nkust.InspectPlan.Areas.Inspection.Services;
+using Nkust.InspectPlan.Areas.Inspection.InspectionPoints;
+using Nkust.InspectPlan.Areas.Inspection.PlanSheets;
+using Nkust.InspectPlan.Areas.Inspection.Projects;
 using Nkust.InspectPlan.Areas.Inspection.ViewModels;
 
 namespace Nkust.InspectPlan.Areas.Inspection.Controllers
 {
     /// <summary>平面圖管理：/Inspection/PlanSheets。列表在案件明細頁。</summary>
-    public class PlanSheetsController(ProjectService projects, PlanSheetService sheets, InspectionPointService points) : InspectionControllerBase
+    public class PlanSheetsController(
+        ProjectQueries projects,
+        PlanSheetQueries sheets,
+        PlanSheetCommands commands,
+        InspectionPointQueries points) : InspectionControllerBase
     {
         [HttpGet]
         public async Task<IActionResult> Details(Guid id)
@@ -49,7 +55,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
                 return View(form);
             }
 
-            var result = await sheets.CreateAsync(projectId, form);
+            var result = await commands.CreateAsync(projectId, form);
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(Details), new { id = result.Value!.Id });
@@ -67,7 +73,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
         {
             if (ModelState.IsValid)
             {
-                var result = await sheets.UpdateAsync(id, form);
+                var result = await commands.UpdateAsync(id, form);
                 if (result.Succeeded)
                 {
                     return RedirectToAction(nameof(Details), new { id });
@@ -96,7 +102,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
                 return f1;
             }
 
-            var result = await sheets.DeleteAsync(id, rowVersion);
+            var result = await commands.DeleteAsync(id, rowVersion);
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(ProjectsController.Details), "Projects", new { id = sheet.Value!.ProjectId });

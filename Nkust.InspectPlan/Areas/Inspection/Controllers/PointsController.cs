@@ -1,18 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Nkust.InspectPlan.Areas.BasicData.Services;
-using Nkust.InspectPlan.Areas.Inspection.Services;
+using Nkust.InspectPlan.Areas.BasicData.Defects;
+using Nkust.InspectPlan.Areas.BasicData.Zones;
+using Nkust.InspectPlan.Areas.Inspection.InspectionPoints;
+using Nkust.InspectPlan.Areas.Inspection.PlanSheets;
+using Nkust.InspectPlan.Areas.Inspection.Projects;
 using Nkust.InspectPlan.Areas.Inspection.ViewModels;
 
 namespace Nkust.InspectPlan.Areas.Inspection.Controllers
 {
     /// <summary>標記點管理：/Inspection/Points。列表在平面圖明細頁。</summary>
     public class PointsController(
-        ProjectService projects,
-        PlanSheetService sheets,
-        InspectionPointService points,
-        ZoneService zones,
-        DefectService defects) : InspectionControllerBase
+        ProjectQueries projects,
+        PlanSheetQueries sheets,
+        InspectionPointQueries points,
+        InspectionPointCommands commands,
+        ZoneQueries zones,
+        DefectQueries defects) : InspectionControllerBase
     {
         [HttpGet]
         public Task<IActionResult> Details(Guid id) => DetailsView(id, "Details");
@@ -51,7 +55,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
         {
             if (ModelState.IsValid)
             {
-                var result = await points.CreateAsync(planSheetId, form);
+                var result = await commands.CreateAsync(planSheetId, form);
                 if (result.Succeeded)
                 {
                     return RedirectToAction(nameof(Details), new { id = result.Value!.Id });
@@ -88,7 +92,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
             form.SnapshotDefects = current.Value.Defects;
             if (ModelState.IsValid)
             {
-                var result = await points.UpdateAsync(id, form);
+                var result = await commands.UpdateAsync(id, form);
                 if (result.Succeeded)
                 {
                     return RedirectToAction(nameof(Details), new { id });
@@ -117,7 +121,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
                 return f1;
             }
 
-            var result = await points.DeleteAsync(id, rowVersion);
+            var result = await commands.DeleteAsync(id, rowVersion);
             if (result.Succeeded)
             {
                 return RedirectToAction(nameof(PlanSheetsController.Details), "PlanSheets", new { id = point.Value!.PlanSheetId });
@@ -132,7 +136,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
         {
             if (ModelState.IsValid)
             {
-                var result = await points.AddPhotoAsync(id, input);
+                var result = await commands.AddPhotoAsync(id, input);
                 if (result.Succeeded)
                 {
                     return RedirectToAction(nameof(Details), new { id });
@@ -151,7 +155,7 @@ namespace Nkust.InspectPlan.Areas.Inspection.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RemovePhoto(Guid id, Guid photoId)
         {
-            var result = await points.RemovePhotoAsync(id, photoId);
+            var result = await commands.RemovePhotoAsync(id, photoId);
             return Failure(result) ?? RedirectToAction(nameof(Details), new { id });
         }
 
